@@ -4,18 +4,46 @@
 
 <br><br>
 
-<span style="font-size:14px;font-family:verdana">This mod is a shared code library. Its main function, for my mods, is to add the _"Great Chalice"_ block, along with a few additional utilities. However, you're welcome to use this library in your own projects.</span>
+<span style="font-size:14px;font-family:verdana">
+This is a shared code library that exposes multiple items without dedicated implementations, thus mods can freely use (or ignore) them for custom features. The library is based on a multiloader template, thus making it fully compatible with loader-specific MDKs and other multiloader templates.
+</span>
 
 <br>
-
-### Why "Knight Lib"?
-As I’m developing several mods (with more coming, especially related to the Knight Quest series), I decided that making the "Great Chalice" a mandatory dependency would prevent code duplication and provide a unified block for all my mods to use.
-
 <br>
 
-### Why should you use this library over others? 
+## What is Knight Lib for?
+<span style="font-size:14px;font-family:verdana">
+Knight Lib is designed for use in any project, either as the foundation for your own mod or as a required dependency for any of my mods.  Its primary goals are to eliminate code duplication and provide unified, easy-to-use implementations of common utilities, ensuring compatibility across all mod loaders.
+</span>
+<br>
+<br>
+<span style="font-size:14px;font-family:verdana">
+Within the core components, this library includes:<br>
+- A <b>custom tick scheduler</b> without data persistance.
+<br>
+- An <b>Auto Config</b> system available for Fabric and (Neo)Forge, with hotreload support (for Forge it's compatible with mods that add gui config, such as 'Configured'). The config is instantly read upon executing the mod that implements it, thus supporting configurability that was not possible before. It also contains multiple styles to decorate the TOML file.
+<br>
+- A <b>custom boss bar builder</b> to dynamically create and manage either simple or complex boss bars for registered bosses.
+<br>
+- A highly customizable <b>camera shake manager</b> for player cameras, designed for effortless usage.
+<br>
+- A <b>music provider</b> for <b>entities</b>, primarily meant for "Boss" entities. Easy-to-use utility, loops a music instance under certain conditionals.
+</span>
 
-I’ve noticed many public _libraries_ and _APIs_ are either poorly documented or overloaded with unnecessary functionality/code. Here, I focus on clear documentation and useful features, making it lightweight and easy to use. It’s **compatible** with multiloader projects, giving access to _specific loaders_ and the _common_ class.
+<span style="font-size:14px;font-family:verdana">
+    <br>
+    <br>
+    More functionalities will be added over time, so any suggestion is welcome.
+</span>
+
+<br>
+<a href="https://discord.gg/mb2XhhNNwS" rel="nofollow"><br><img src="https://media.forgecdn.net/attachments/description/1018043/description_a255b953-62ec-43d7-b4b3-8a1a94b36bac.png" alt="Discord" width="200"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/geckolib" target="_blank" rel="nofollow noopener"><img src="https://media.forgecdn.net/attachments/description/1018043/description_1b32b3dd-8aa3-4fa4-b6f4-d7c186884e91.png" style="width:160px" alt="Geckolib"></a>
+<br><br>
+
+<span style="font-size:14px;font-family:verdana">
+To report bugs or suggest features, join our <a href="https://discord.gg/mb2XhhNNwS" rel="nofollow">Discord server</a>.
+</span>
 
 <br><br>
 
@@ -23,20 +51,26 @@ I’ve noticed many public _libraries_ and _APIs_ are either poorly documented o
 
 <br>
 
-<span style="font-size:14px;font-family:verdana">All you need are a few lines added into your build.gradle script.</span>
+<span style="font-size:14px;font-family:verdana">Include the maven repository under your "repositories" category, and then add the knightlib jar dependency.</span>
 
 ```
 repositories {
     maven {
-        url "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
+        name = "Xylonity's vault"
+        url = "https://raw.githubusercontent.com/Xylonity/maven-centralish/main/maven/"
     }
 }
 
 dependencies {
-    implementation fg.deobf("curse.maven:knight-lib-1105855:<file-id>")
+    // Forge
+    implementation fg.deobf("dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}")
+    // Fabric
+    modImplementation "dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}"
+    // Common (in case you're using a multiloader template)
+    implementation "dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}"
+
+    // Forge implementation example
+    implementation fg.deobf("dev.xylonity.knightlib:knightlib-forge-1.20.1:1.3.0")
 }
 ```
 
