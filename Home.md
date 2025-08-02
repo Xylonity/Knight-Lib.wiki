@@ -65,9 +65,9 @@ dependencies {
     // Forge
     implementation fg.deobf("dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}")
     // Fabric
-    modImplementation "dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}"
+    modImplementation "dev.xylonity.knightlib:knightlib-fabric-${minecraft_version}:${knightlib_version}"
     // Common (in case you're using a multiloader template)
-    implementation "dev.xylonity.knightlib:knightlib-forge-${minecraft_version}:${knightlib_version}"
+    implementation "dev.xylonity.knightlib:knightlib-common-${minecraft_version}:${knightlib_version}"
 
     // Forge implementation example
     implementation fg.deobf("dev.xylonity.knightlib:knightlib-forge-1.20.1:1.3.0")
